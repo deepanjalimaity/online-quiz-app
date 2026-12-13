@@ -1,0 +1,36 @@
+/* CSS Modules: scoped styles + local keyframes for answer feedback */
+.wrap { animation: slideIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+.option {
+  display: flex; align-items: center; gap: 0.9rem; width: 100%; text-align: left;
+  font: inherit; font-weight: 500; color: var(--paper); cursor: pointer;
+  background: var(--panel); border: 2px solid var(--panel-line); border-bottom-width: 6px;
+  border-radius: 16px; padding: 0.85rem 1rem;
+  transition: transform 0.15s, border-color 0.2s, background 0.25s, opacity 0.25s;
+}
+.option:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--lemon); }
+.option:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 4px; }
+.option:disabled { cursor: default; }
+.option:focus-visible { outline: 3px solid var(--lemon); outline-offset: 3px; }
+
+.letter {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 0.9rem;
+  background: var(--ink); color: var(--lemon); transition: background 0.25s, color 0.25s;
+}
+.text { flex: 1; }
+.mark { font-size: 1.3rem; font-weight: 800; }
+
+.correct { background: rgba(61, 224, 168, 0.2); border-color: var(--mint); animation: pop 0.5s ease; }
+.correct .letter { background: var(--mint); color: var(--ink); }
+.wrong { background: rgba(255, 92, 122, 0.2); border-color: var(--coral); animation: shake 0.45s ease; }
+.wrong .letter { background: var(--coral); color: var(--ink); }
+.dim { opacity: 0.45; }
+
+@keyframes slideIn { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); } 40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); } 80% { transform: translateX(5px); }
+}

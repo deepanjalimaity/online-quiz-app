@@ -1,0 +1,8 @@
+.track { height: 12px; background: var(--ink-2); border: 2px solid var(--panel-line); border-radius: 99px; overflow: hidden; }
+.fill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--violet), var(--lemon), var(--violet));
+  background-size: 200% 100%; animation: shimmer 2.5s linear infinite;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
